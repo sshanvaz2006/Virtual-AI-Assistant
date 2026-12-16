@@ -48,9 +48,9 @@ Nova > weighted sum = 3.0*0.6 + 1.0*0.3 + (-0.5) = 1.60
 python --version        # Windows
 python3 --version       # macOS / Linux
 
-# 2. Get the project (replace <your-username> with your GitHub name)
-git clone https://github.com/<your-username>/virtual-ai-assistant.git
-cd virtual-ai-assistant
+# 2. Get the project
+git clone https://github.com/sshanvaz2006/Virtual-AI-Assistant.git
+cd Virtual-AI-Assistant
 
 # 3. Run it
 python main.py          # Windows
