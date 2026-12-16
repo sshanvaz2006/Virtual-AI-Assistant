@@ -1,0 +1,97 @@
+==========================================================
+  NOVA - Virtual AI Assistant
+  HOW TO RUN  (for anyone - no coding knowledge needed)
+==========================================================
+
+WHAT IS THIS?
+  A small chat assistant that lives in a text window.
+  You type a command, Nova answers. It runs on your own
+  computer, completely offline - nothing is uploaded and
+  no internet is needed.
+
+WHAT YOU NEED
+  Only Python 3 on your computer. (One-time install, ~5 min)
+
+----------------------------------------------------------
+WINDOWS  -  THE EASY WAY (recommended)
+----------------------------------------------------------
+
+1. Install Python (skip if you already have it):
+   - Go to https://www.python.org/downloads/
+   - Click the big yellow "Download Python 3.x" button
+   - Open the downloaded file
+   - IMPORTANT: tick the box "Add python.exe to PATH"
+   - Click "Install Now"
+
+2. Double-click  Run_Nova.bat  in this folder.
+   A black window opens and Nova greets you.
+
+3. Type your name, press Enter, then type  help  to see
+   every command. Type  exit  when you are done.
+
+To check that everything is healthy:
+   double-click  Run_Tests.bat  - it should end with "OK".
+
+----------------------------------------------------------
+WINDOWS  -  USING THE COMMAND PROMPT
+----------------------------------------------------------
+
+1. Open this folder in File Explorer.
+2. Click the address bar (the path at the top), type  cmd ,
+   press Enter. A black window opens in this folder.
+3. Type:   python main.py      (then press Enter)
+
+Other useful commands (same window):
+   python main.py --tour     guided demo of every feature
+   python main.py --demo     scripted demo, no typing needed
+   python -m unittest test_suite     run the 33 automatic tests
+
+----------------------------------------------------------
+MAC / LINUX
+----------------------------------------------------------
+
+Open a terminal in this folder and type:
+
+   python3 main.py
+   python3 main.py --tour
+   python3 -m unittest test_suite
+
+----------------------------------------------------------
+THINGS TO TRY  (type these in Nova)
+----------------------------------------------------------
+
+   help                  list every command
+   what time is it       current time
+   what is the date      today's date
+   calculate 12 + 8      arithmetic  (try  calculate 5 / 0  too)
+   tell me a joke        random joke
+   give me a quote       motivational quote
+   tell me a fact        interesting fact
+   game                  number guessing game (5 tries)
+   recommend             what should I do now?
+   perceptron            run one artificial neuron
+   concepts              mini-lesson: the AI ideas inside Nova
+   tour                  guided walk through everything
+   exit                  say goodbye
+
+----------------------------------------------------------
+IF SOMETHING IS WRONG
+----------------------------------------------------------
+
+"python is not recognized"
+   -> Python was installed without the "Add to PATH" tick.
+      Re-run the Python installer, choose Modify, and tick
+      "Add Python to environment variables".
+
+The window opens and closes instantly
+   -> Rare. Open the folder, click the address bar, type
+      cmd, press Enter, then type  python main.py  and
+      read the message that appears.
+
+Nothing happens when you type letters
+   -> Click inside the black window first (it needs focus).
+
+==========================================================
+  Nova runs offline. It saves no data. Closing the window
+  ends the session - nothing is kept.
+==========================================================

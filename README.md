@@ -59,6 +59,13 @@ python3 main.py         # macOS / Linux
 
 Type your name, then `help` to see every command.
 
+### 🖱️ Run it like an application (no terminal needed)
+
+On Windows, double-click **`Run_Nova.bat`** — it starts Nova in a window that
+stays open. Double-click **`Run_Tests.bat`** to see the 33 automated tests run.
+Both only need Python installed; nothing else. For a plain-English guide for complete
+beginners, see [HOW_TO_RUN.txt](HOW_TO_RUN.txt).
+
 ### All run modes
 
 | Command | What it does |
