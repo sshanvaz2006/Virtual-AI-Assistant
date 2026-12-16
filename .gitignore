@@ -1,0 +1,15 @@
+# Python cache — generated automatically, never commit it
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments (not used in this project, listed for safety)
+.venv/
+venv/
+env/
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
