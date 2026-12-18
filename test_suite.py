@@ -108,7 +108,26 @@ class TestFR05_Calculator(unittest.TestCase):
         self.assertIn("3", calculator.calculate("calculate 9 / 3"))
 
     def test_operator_precedence(self):
-        self.assertIn("14", calculator.calculate("calculate 2 + 3 * 4"))
+        self.assertEqual(
+            calculator.calculate("calculate 2 + 3 * 4"),
+            "The result is 14."
+        )
+        self.assertEqual(
+            calculator.calculate("calculate 2 * 3 ** 2"),
+            "The result is 18."
+        )
+        self.assertEqual(
+            calculator.calculate("calculate 2 ** 3 ** 2"),
+            "The result is 512."
+        )
+        self.assertEqual(
+            calculator.calculate("calculate 2 ** 3 * 4"),
+            "The result is 32."
+        )
+        self.assertEqual(
+            calculator.calculate("calculate 20 / 5 * 2"),
+            "The result is 8."
+        )
 
     def test_divide_by_zero_is_friendly(self):
         result = calculator.calculate("calculate 5 / 0")

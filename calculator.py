@@ -173,32 +173,33 @@ def _apply_operator(left, operator, right):
 
 
 def _evaluate_tokens(tokens):
-    """
-    Evaluate the token list with correct precedence (*, /, **, % before +, -).
-
-    Step 1: walk left to right; whenever we find a high-precedence
-            operator, compute it immediately and shrink the list.
-    Step 2: the list is now only + and -; apply them left to right.
-    """
-    # Work on a copy as a flat list: [num, op, num, op, num, ...]
+    """Evaluate powers right to left, then other operators by precedence."""
     work = list(tokens)
 
-    # ---- Pass 1: high-precedence operators -------------------------------
+    # Powers come first and are right-associative.
+    # Example: 2 ** 3 ** 2 means 2 ** 9.
+    i = len(work) - 2
+    while i >= 1:
+        if work[i] == "**":
+            result = _apply_operator(
+                float(work[i - 1]), "**", float(work[i + 1])
+            )
+            work[i - 1 : i + 2] = [str(result)]
+        i -= 2
+
+    # Multiplication, division and remainder have equal precedence.
     i = 1
     while i < len(work) - 1:
         operator = work[i]
-        if operator in ("*", "/", "**", "%"):
-            left = float(work[i - 1])
-            right = float(work[i + 1])
-            result = _apply_operator(left, operator, right)
-            # Replace the three items (num op num) with the single result
+        if operator in ("*", "/", "%"):
+            result = _apply_operator(
+                float(work[i - 1]), operator, float(work[i + 1])
+            )
             work[i - 1 : i + 2] = [str(result)]
-            # The next operator is now at the same index i (list got shorter)
-            # so we do NOT increase i.
         else:
             i += 2
 
-    # ---- Pass 2: + and - left to right -----------------------------------
+    # Addition and subtraction are evaluated from left to right.
     i = 1
     while i < len(work) - 1:
         operator = work[i]
